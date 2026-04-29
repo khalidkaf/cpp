@@ -1,0 +1,7 @@
+# Ignore build artifacts and editor settings
+*.o
+*.obj
+*.exe
+*.out
+Account
+**/.vscode/

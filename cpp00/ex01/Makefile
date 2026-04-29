@@ -1,0 +1,27 @@
+CC = c++
+CFLAGS = -std=c++98 -Wall -Werror -Wextra
+NAME = Phonebook
+
+SRCS = Phonebook.cpp \
+	main.cpp \
+	Contact.cpp
+
+OBJ = $(SRCS:.cpp=.o)
+
+all: $(NAME)
+
+$(NAME) : $(OBJ)
+	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
+
+%.o: %.cpp
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(OBJ)
+
+fclean: clean
+	rm -f $(NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re
